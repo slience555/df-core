@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package df;
+
+message Task {
+  string task_id = 1;
+  string task_type = 2; //cpu / gpu 
+  bytes payload = 3;
+}
+
+message TaskResult {
+  string task_id = 1;
+  bytes output = 2;
+  bool success = 3;
+}
+
+service WorkerService {
+  rpc Execute(Task) returns (TaskResult);
+  rpc ExecuteBatch(stream Task) returns (stream TaskResult);  // 👈 新增
+}
+
+service SchedulerService {
+  rpc Submit(Task) returns (TaskResult);  // 👈 Client 调这个
+}

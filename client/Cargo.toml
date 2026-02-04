@@ -1,0 +1,15 @@
+[package]
+name = "client"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tokio = { workspace = true }
+tonic = { workspace = true }
+prost = { workspace = true }
+rand = { workspace = true }
+uuid = { workspace = true }
+anyhow = { workspace = true }
+
+[build-dependencies]
+tonic-build = "0.11"
